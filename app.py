@@ -14,7 +14,7 @@ except FileNotFoundError:
     st.stop()
 
 genai.configure(api_key=api_key)
-model = genai.GenerativeModel('gemini-2.0-flash')
+model = genai.GenerativeModel('gemini-2.5-flash')
 
 # --- Chat History ---
 if "messages" not in st.session_state:
@@ -47,4 +47,5 @@ if prompt := st.chat_input("Type your message here..."):
         st.session_state.messages.append({"role": "model", "content": response.text})
 
     except Exception as e:
+
         st.error(f"Error: {e}")
